@@ -50,7 +50,7 @@ export function Masthead({ name, admin, count }: { name?: string; admin: boolean
           <Link href="/cart" aria-label={`Wishlist, ${count} items`} className="mast-icon relative">
             <Heart size={19} />
             {count > 0 && (
-              <span className="absolute -right-1 top-0 rounded-full bg-[#efd09a] px-1.5 text-[10px] text-blush-900">
+              <span key={count} className="wishlist-count absolute -right-1 top-0 rounded-full bg-[#efd09a] px-1.5 text-[10px] text-blush-900">
                 {count}
               </span>
             )}

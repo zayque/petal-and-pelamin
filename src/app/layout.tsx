@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/go
 import "./globals.css";
 import "./atelier.css";
 import "./identity.css";
+import "./motion.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   },
   description:
     "Book wedding halls, pelamin, bridal attire and photobooths in one place. Live availability, transparent pricing, and a 30% deposit to lock your date.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.svg?v=lotus" },
 };
 
 export const viewport: Viewport = { themeColor: "#061f1c" };

@@ -107,20 +107,59 @@ export default function Stage() {
       frame = 0,
       distance = 11;
     let environment: T.WebGLRenderTarget | undefined;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    // Independent tracks let the user recolour the set while moving the camera.
+    type Track = { start: number; duration: number; apply: (t: number) => void };
+    let travel: Track | undefined;
+    let tint: Track | undefined;
+    let destination: T.Vector3 | undefined;
+    const advance = (track: Track | undefined, now: number) => {
+      if (!track) return;
+      const t = reduced.matches ? 1 : T.MathUtils.clamp((now - track.start) / track.duration, 0, 1);
+      track.apply(1 - (1 - t) ** 3);
+      return t < 1 ? track : undefined;
+    };
     const draw = () => {
-      if (!ready || frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
+      if (!active || !ready || frame) return;
+      frame = requestAnimationFrame((now) => {
+        travel = advance(travel, now);
+        tint = advance(tint, now);
+        if (!travel) destination = undefined;
         renderer.render(scene, camera);
+        frame = 0;
+        if (travel || tint) draw();
       });
     };
-    const zoom = (ratio: number) => {
-      if (!ratio) camera.position.set(0, 1.95, distance);
-      else camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
-      controls.update();
+    const interrupt = () => {
+      travel = undefined;
+      destination = undefined;
+    };
+    const fly = (end: T.Vector3, duration: number) => {
+      const from = camera.position.clone();
+      destination = end;
+      travel = {
+        start: performance.now(),
+        duration,
+        apply(t) {
+          camera.position.lerpVectors(from, end, t);
+          controls.update();
+        },
+      };
       draw();
     };
-    const resize = new ResizeObserver(() => {
+    const home = () => new T.Vector3(0, 1.95, distance);
+    const zoom = (ratio: number) => {
+      const end = ratio
+        ? (destination ?? camera.position)
+            .clone()
+            .sub(controls.target)
+            .multiplyScalar(ratio)
+            .clampLength(controls.minDistance, controls.maxDistance)
+            .add(controls.target)
+        : home();
+      fly(end, ratio ? 320 : 540);
+    };
+    const resizeScene = () => {
       const w = el.clientWidth,
         h = el.clientHeight;
       if (!w || !h) return;
@@ -135,9 +174,14 @@ export default function Stage() {
       distance = Math.max(10.8, 10.6 / camera.aspect);
       controls.minDistance = 5.6;
       controls.maxDistance = distance * 1.12;
-      zoom(0);
-    });
+      interrupt();
+      camera.position.copy(home());
+      controls.update();
+      draw();
+    };
+    const resize = new ResizeObserver(resizeScene);
     resize.observe(el);
+    controls.addEventListener("start", interrupt);
     controls.addEventListener("change", draw);
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     loader
@@ -190,13 +234,29 @@ export default function Stage() {
         actions.current = {
           zoom,
           style(name) {
-            ["Velvet", "Canopy", "Jade", "Peony"].forEach((key, i) => mats.get(key)?.color.set(palettes[name][i]));
+            const colors = ["Velvet", "Canopy", "Jade", "Peony"].map((key, i) => {
+              const color = mats.get(key)?.color;
+              return { color, from: color?.clone(), to: new T.Color(palettes[name][i]) };
+            });
+            tint = {
+              start: performance.now(),
+              duration: 520,
+              apply(t) {
+                for (const { color, from, to } of colors) if (color && from) color.lerpColors(from, to, t);
+              },
+            };
             draw();
           },
         };
-        ready = true;
-        zoom(0);
+        resizeScene();
+        if (!reduced.matches) {
+          const angle = Math.min(0.16, controls.maxAzimuthAngle);
+          camera.position.set(Math.sin(angle) * distance, 2.45, Math.cos(angle) * distance * 1.065);
+          controls.update();
+        }
         renderer.render(scene, camera);
+        ready = true;
+        if (!reduced.matches) fly(home(), 1150);
         setStatus("");
       })
       .catch((error) => {
@@ -211,6 +271,8 @@ export default function Stage() {
       actions.current = null;
       cancelAnimationFrame(frame);
       resize.disconnect();
+      controls.removeEventListener("start", interrupt);
+      controls.removeEventListener("change", draw);
       controls.dispose();
       scene.remove(mirror);
       mirror.geometry.dispose();

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Orbit } from "lucide-react";
-import {StudioButton} from "./studio-button";
+import { StudioButton } from "./studio-button";
 
 const slides = [
   {
@@ -34,10 +34,22 @@ const slides = [
 ];
 
 export function WeddingHero() {
-  const [index, setIndex] = useState(0);
+  const [{ index, previous }, setSlide] = useState({ index: 0, previous: -1 });
+  const setIndex = (next: number) =>
+    setSlide((current) => (current.index === next ? current : { index: next, previous: current.index }));
   const slide = slides[index];
   return (
     <section aria-label="Wedding inspiration" className="atelier">
+      {previous >= 0 && (
+        <Image
+          key="backdrop"
+          fill
+          sizes="100vw"
+          alt=""
+          src={"/images/site/" + slides[previous].image}
+          className="atelier-art art-behind"
+        />
+      )}
       <Image
         key={index}
         priority
@@ -45,16 +57,34 @@ export function WeddingHero() {
         sizes="100vw"
         src={"/images/site/" + slide.image}
         alt={slide.alt}
-        className="atelier-art"
+        onLoad={(event) => event.currentTarget.classList.add("art-loaded")}
+        className={`atelier-art ${previous < 0 ? "art-first" : "art-next"}`}
       />
       <div className="atelier-inner">
         <div className="atelier-copy">
-          <p className="atelier-label">✧ &nbsp; Petal &amp; Pelamin &nbsp; / &nbsp; Collection 2027</p>
+          <p className="atelier-label flex items-center gap-3">
+            <svg
+              className="moon-thread"
+              aria-hidden="true"
+              viewBox="0 0 74 24"
+              width="74"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path pathLength="1" d="M1 12H19Q31 -9 43 12Q31 33 19 12H1M43 12H73" />
+              <path pathLength="1" d="M31 1L33.5 9.5L42 12L33.5 14.5L31 23L28.5 14.5L20 12L28.5 9.5Z" />
+            </svg>{" "}
+            Petal &amp; Pelamin &nbsp; / &nbsp; Collection 2027
+          </p>
           <h1 aria-live="polite" key={slide.title}>
-            {slide.title}
+            <span>{slide.title}</span>
             <em>{slide.accent}</em>
           </h1>
-          <p className="max-w-[24rem] text-sm leading-6 text-[#fff7e8]/90 sm:text-base sm:leading-7">
+          <p
+            key={slide.image}
+            className="max-w-[24rem] text-sm leading-6 text-[#fff7e8]/90 sm:text-base sm:leading-7"
+          >
             {
               [
                 "A wedding beneath a golden moon. Pair your pelamin with a venue, bridal attire and a photobooth.",

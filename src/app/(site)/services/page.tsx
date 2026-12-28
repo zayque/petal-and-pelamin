@@ -165,7 +165,7 @@ export default async function ServicesPage({
         </div>
       ) : (
         <>
-          <div className="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div key={JSON.stringify([query,selected,sortKey,c])} className="catalogue-results mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <ServiceCard key={s.id} service={s} date={selected} priority={i < 3} />
             ))}

@@ -1,0 +1,447 @@
+/* Timing is shared, but each surface has its own physical cue. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(0.2, 0.75, 0.25, 1);
+    --spring: cubic-bezier(0.28, 1.5, 0.48, 1);
+  }
+  /* A crescent aperture opens from the lit side of the pelamin. */
+  .art-first {
+    animation: light-stage 1150ms var(--settle) backwards;
+  }
+  .art-next:not(.art-loaded) {
+    opacity: 0;
+  }
+  .art-next.art-loaded {
+    animation: moon-wipe 820ms var(--settle) backwards;
+  }
+
+  .moon-thread path {
+    stroke-dasharray: 1;
+    animation: draw-thread 850ms var(--settle) backwards;
+  }
+  .moon-thread path + path {
+    animation-delay: 200ms;
+  }
+
+  .atelier h1 :is(span, em) {
+    animation: unfold-title 670ms var(--settle) backwards;
+  }
+  .atelier h1 em {
+    animation-delay: 95ms;
+  }
+  .atelier h1 + p {
+    animation: develop 420ms 90ms ease-out backwards;
+  }
+  .atelier-gallery span button::after {
+    transition:
+      background 0.25s,
+      scale 0.32s var(--spring);
+  }
+  .atelier-gallery span button[aria-pressed="true"]::after {
+    height: 1px;
+    scale: 1 3;
+  }
+  @keyframes draw-thread {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes light-stage {
+    from {
+      opacity: 0.48;
+      transform: scale(1.065);
+    }
+  }
+  @keyframes moon-wipe {
+    from {
+      clip-path: circle(0% at 71% 48%);
+      transform: scale(1.055);
+    }
+    to {
+      clip-path: circle(100% at 71% 48%);
+      transform: scale(1);
+    }
+  }
+  @keyframes unfold-title {
+    from {
+      clip-path: inset(-40% -10% 110% -10%);
+      translate: 0 0.28em;
+    }
+    to {
+      clip-path: inset(-40% -10% -50% -10%);
+      translate: 0 0;
+    }
+  }
+  @keyframes develop {
+    from {
+      opacity: 0.28;
+    }
+  }
+  @keyframes extend {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes select {
+    from {
+      scale: 0.87;
+    }
+    65% {
+      scale: 1.055;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.25;
+      translate: 0 8px;
+    }
+  }
+
+  /* Native dialog transitions allow Escape, focus return and rapid reversal. */
+  .directory {
+    transform: translateX(-100%);
+    transition:
+      transform 260ms var(--settle),
+      overlay 260ms allow-discrete,
+      display 260ms allow-discrete;
+  }
+  .directory[open] {
+    transform: none;
+  }
+  .directory::backdrop {
+    opacity: 0;
+    transition:
+      opacity 220ms,
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+  .directory[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .directory[open] {
+      transform: translateX(-100%);
+    }
+    .directory[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .directory[open] nav > * {
+    animation: open-link 0.34s var(--settle) backwards;
+  }
+  .directory nav > :nth-child(2) {
+    animation-delay: 35ms;
+  }
+  .directory nav > :nth-child(3) {
+    animation-delay: 70ms;
+  }
+  .directory nav > :nth-child(4) {
+    animation-delay: 105ms;
+  }
+  .directory nav > :nth-child(5) {
+    animation-delay: 140ms;
+  }
+  .directory nav > :nth-child(6) {
+    animation-delay: 175ms;
+  }
+  @keyframes open-link {
+    from {
+      opacity: 0;
+      translate: -18px 0;
+    }
+  }
+  .mast-bar .mast-text {
+    position: relative;
+  }
+  .mast-bar .mast-text[aria-current] {
+    text-decoration: none;
+  }
+  .mast-text::after {
+    position: absolute;
+    content: "";
+    height: 1px;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    background: var(--foil);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.26s var(--settle);
+  }
+  .mast-text:is(:hover, :focus-visible, [aria-current])::after {
+    transform: scaleX(1);
+  }
+  .mast-text[aria-current]::after {
+    animation: extend 0.3s var(--settle);
+  }
+  .mast-bar .mast-icon svg,
+  .directory .mast-icon svg,
+  .ops-rail nav svg {
+    transition: transform 0.28s var(--settle);
+  }
+  .mast-icon:hover svg {
+    transform: scale(1.12);
+  }
+  .directory .mast-icon:hover svg {
+    transform: rotate(90deg);
+  }
+  .ops-rail nav [aria-current] svg,
+  .wishlist-count {
+    animation: select 0.28s var(--spring);
+  }
+  .masthead a[aria-label="Petal & Pelamin home"] path {
+    transition: stroke-width 0.25s;
+  }
+  .masthead a[aria-label="Petal & Pelamin home"]:hover path {
+    stroke-width: 3.4;
+  }
+
+  /* Galleries and page entrances */
+  .collection-portrait {
+    animation: arch-reveal 0.59s var(--settle);
+  }
+  @keyframes arch-reveal {
+    from {
+      clip-path: inset(95% -20px -20px);
+    }
+    to {
+      clip-path: inset(-20px);
+    }
+  }
+  .collection-heading h1,
+  .auth-page h1,
+  .operations main header h1,
+  #content > div > h1 {
+    animation: arrive 290ms var(--settle);
+  }
+  .catalogue-results,
+  .operations .table-pp tbody,
+  .booking-steps {
+    animation: develop 0.24s ease-out;
+  }
+  .catalogue-tabs a {
+    transition:
+      color 0.18s,
+      box-shadow 0.25s;
+  }
+  [data-photo-viewer][open],
+  .studio[open],
+  .studio canvas:not(.invisible) {
+    animation: develop 0.34s ease-out;
+  }
+  [data-photo-viewer] img[alt]:not([alt=""]),
+  button[aria-label="Enlarge photo"] > img {
+    animation: light-stage 0.39s var(--settle);
+  }
+  .studio-panel,
+  .studio-heading h2 {
+    animation: arrive 0.45s var(--settle);
+  }
+  .studio-panel button {
+    transition:
+      border-color 0.3s,
+      color 0.3s,
+      background 0.25s;
+  }
+  .studio-panel button span {
+    transition: scale 0.27s var(--spring);
+  }
+  .studio-panel button[aria-pressed="true"] span {
+    scale: 1.22;
+  }
+  .studio-camera button:active,
+  .studio-panel button:active,
+  .atelier-gallery > button:active {
+    scale: 0.94;
+  }
+  @supports (animation-timeline: view()) {
+    .service-portals a,
+    .planning-guide .card {
+      animation: procession linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 62%;
+    }
+    .service-portals a:nth-child(even) {
+      animation-range: entry 0% entry 78%;
+    }
+    .service-portals a:focus-visible {
+      animation: none;
+    }
+    @keyframes procession {
+      from {
+        opacity: 0.48;
+        translate: 0 26px;
+      }
+    }
+    .mast-bar {
+      animation: compact-nav linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 140px;
+    }
+    @keyframes compact-nav {
+      to {
+        height: 64px;
+      }
+    }
+  }
+
+  /* Booking, feedback and operations */
+  .calendar-days {
+    --shift: 12px;
+    animation: turn-page 0.22s var(--settle);
+  }
+  .calendar-days[data-direction="-1"] {
+    --shift: -12px;
+  }
+  @keyframes turn-page {
+    from {
+      opacity: 0.5;
+      translate: var(--shift) 0;
+    }
+  }
+  .calendar-days button[aria-pressed="true"],
+  .booking-steps [aria-current] span {
+    animation: select 0.23s ease-out;
+  }
+  .booking-steps [data-complete="true"]::after {
+    transform-origin: left;
+    animation: extend 0.36s var(--settle);
+    background: var(--brass);
+  }
+  [data-form-feedback] {
+    animation: arrive 0.2s var(--settle);
+  }
+  [data-value-bar] {
+    transform-origin: left;
+    animation: extend 0.55s var(--settle);
+  }
+  .metrics a {
+    transition:
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  .metrics a:hover {
+    box-shadow: 0 6px 16px #0b332e12;
+  }
+  .operations tbody tr,
+  .input,
+  .date-search label {
+    transition:
+      background-color 0.16s,
+      border-color 0.16s,
+      box-shadow 0.16s;
+  }
+  :is(
+    .btn,
+    .btn-primary,
+    .btn-soft,
+    .btn-ghost,
+    .btn-danger,
+    .mast-icon,
+    .studio-camera button,
+    .atelier-gallery > button
+  ) {
+    transition:
+      scale 0.17s var(--settle),
+      translate 0.2s,
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  :is(.btn, .btn-primary, .btn-soft, .btn-ghost, .btn-danger, .mast-icon):active:not(:disabled) {
+    scale: 0.965;
+  }
+  :is(.btn, .btn-primary, .directory nav a, .metrics a, .atelier-copy a) svg {
+    transition: translate 0.24s var(--settle);
+  }
+  @media (hover: hover) {
+    .directory nav a:hover svg,
+    .metrics a:hover svg {
+      translate: 2px -2px;
+    }
+    .atelier-copy a:hover svg,
+    .btn:hover svg,
+    .btn-primary:hover svg {
+      translate: 3px 0;
+    }
+  }
+}
+.date-search label:focus-within {
+  border-color: var(--color-blush-500);
+  box-shadow: 0 0 0 3px var(--color-blush-100);
+}
+
+.moon-thread {
+  flex-shrink: 0;
+  width: clamp(36px, 6vw, 74px);
+}
+.atelier h1 span {
+  display: block;
+}
+.admin-marker {
+  display: none;
+}
+.metric-value {
+  white-space: pre-wrap;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .metric-value {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+  .metric-value > span {
+    display: inline-block;
+    animation: roll-figure 0.38s var(--settle) backwards;
+  }
+  @keyframes roll-figure {
+    from {
+      translate: 0 105%;
+    }
+  }
+  .service-placeholder {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .service-placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, #fff8dc26 50%, transparent 65%);
+    animation: loading-light 1.45s ease-in-out 3;
+  }
+  @keyframes loading-light {
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .ops-rail nav {
+      isolation: isolate;
+      position: relative;
+      gap: 4px;
+      overflow: visible;
+    }
+    .ops-rail nav > a {
+      height: 46px;
+    }
+    .ops-rail nav > a[aria-current] {
+      background: transparent;
+    }
+    .admin-marker {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 46px;
+      border-radius: 8px;
+      background: #f2dab0;
+      transition: transform 0.29s var(--settle);
+    }
+  }
+}

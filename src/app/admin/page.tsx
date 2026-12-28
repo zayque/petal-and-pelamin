@@ -68,7 +68,16 @@ export default async function AdminOverview() {
               {s.label}
               <ArrowUpRight size={16} className="shrink-0 transition group-hover:-translate-y-1" />
             </p>
-            <p className="mt-2 font-display text-4xl font-semibold text-blush-900">{s.value}</p>
+            <p className="mt-2 font-display text-4xl font-semibold text-blush-900">
+              <span className="sr-only">{s.value}</span>
+              <span aria-hidden className="metric-value" key={s.value}>
+                {Array.from(s.value).map((char, i) => (
+                  <span key={i} style={{ animationDelay: `${Math.min(i, 10) * 22}ms` }}>
+                    {char}
+                  </span>
+                ))}
+              </span>
+            </p>
           </Link>
         ))}
       </div>
@@ -168,6 +177,7 @@ export default async function AdminOverview() {
                 <div className="h-3 overflow-hidden rounded-full bg-blush-50">
                   <div
                     className="h-full rounded-full bg-linear-to-r from-blush-300 to-blush-500"
+                    data-value-bar
                     style={{ width: `${(value / maxCat) * 100}%` }}
                   />
                 </div>

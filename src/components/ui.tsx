@@ -32,6 +32,7 @@ export function FormAlert({ state }: { state: FormState }) {
   if (!state.message) return null;
   return (
     <div
+      data-form-feedback
       role={state.ok ? "status" : "alert"}
       className={`rounded-2xl px-4 py-3 text-sm ${
         state.ok ? "bg-mint-100 text-mint-800" : "bg-red-50 text-red-700 ring-1 ring-red-100"

@@ -20,7 +20,7 @@ export function BookingWidget({
   earliest,
   isLoggedIn,
 }: {
-  initialDate?:string;
+  initialDate?: string;
   serviceId: number;
   slug: string;
   unavailable: string[];
@@ -30,9 +30,9 @@ export function BookingWidget({
 }) {
   const [state, action] = useActionState<FormState, FormData>(addToCart, {});
   const taken = useMemo(() => new Set(unavailable), [unavailable]);
-  const [selected, setSelected] = useState<string | null>(initialDate??null);
+  const [selected, setSelected] = useState<string | null>(initialDate ?? null);
   const [view, setView] = useState(() => {
-    const [y, m] = (initialDate??earliest).split("-").map(Number);
+    const [y, m] = (initialDate ?? earliest).split("-").map(Number);
     return { y, m: m - 1 };
   });
 
@@ -51,7 +51,9 @@ export function BookingWidget({
     timeZone: "UTC",
   });
 
+  const [direction, setDirection] = useState(1);
   function shift(delta: number) {
+    setDirection(delta);
     setView(({ y, m }) => {
       const d = new Date(Date.UTC(y, m + delta, 1));
       return { y: d.getUTCFullYear(), m: d.getUTCMonth() };
@@ -75,7 +77,9 @@ export function BookingWidget({
           >
             ‹
           </button>
-          <p className="font-display text-xl font-semibold text-blush-900">{monthLabel}</p>
+          <p aria-live="polite" className="font-display text-xl font-semibold text-blush-900">
+            {monthLabel}
+          </p>
           <button
             type="button"
             onClick={() => shift(1)}
@@ -93,7 +97,7 @@ export function BookingWidget({
             </span>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1">
+        <div key={monthLabel} data-direction={direction} className="calendar-days grid grid-cols-7 gap-1">
           {days.map((d, i) => {
             if (d === null) return <span key={`e${i}`} />;
             const value = iso(view.y, view.m, d);
@@ -135,12 +139,17 @@ export function BookingWidget({
         </div>
       </div>
 
-      <p className="text-xs leading-relaxed text-muted">Adding a date to your wishlist doesn’t hold it. We’ll check availability again at checkout.</p>
+      <p className="text-xs leading-relaxed text-muted">
+        Adding a date to your wishlist doesn’t hold it. We’ll check availability again at checkout.
+      </p>
       <FormAlert state={state} />
 
       {isLoggedIn ? (
         <>
-          <SubmitButton pendingText="Checking date…" className={`${state.ok ? "btn-ghost" : "btn-primary"} w-full`}>
+          <SubmitButton
+            pendingText="Checking date…"
+            className={`${state.ok ? "btn-ghost" : "btn-primary"} w-full`}
+          >
             {selected
               ? `Add to wishlist · ${new Date(`${selected}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`
               : "Pick a date to add"}
@@ -152,7 +161,10 @@ export function BookingWidget({
           )}
         </>
       ) : (
-        <Link href={{pathname:"/login",query:{next:`/services/${slug}${selected?"?date="+selected:""}`}}} className="btn-primary w-full">
+        <Link
+          href={{ pathname: "/login", query: { next: `/services/${slug}${selected ? "?date=" + selected : ""}` } }}
+          className="btn-primary w-full"
+        >
           Sign in to save your date
         </Link>
       )}

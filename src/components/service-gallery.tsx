@@ -34,6 +34,7 @@ export function ServiceGallery({ photos, name, tall }: { photos: string[]; name:
         }}
       >
         <Img
+          key={index}
           src={photos[index]}
           alt={name}
           fill
@@ -48,6 +49,7 @@ export function ServiceGallery({ photos, name, tall }: { photos: string[]; name:
       {thumbs}
       <dialog
         ref={lightbox}
+        data-photo-viewer
         className="m-auto w-[96vw] max-w-6xl bg-transparent text-white backdrop:bg-black/90"
         onClose={() => setExpanded(false)}
       >
@@ -65,7 +67,7 @@ export function ServiceGallery({ photos, name, tall }: { photos: string[]; name:
         </div>
         {expanded && (
           <div className="relative h-[68dvh]">
-            <Img src={photos[index]} alt={name} fill sizes="96vw" className="object-contain" />
+            <Img key={index} src={photos[index]} alt={name} fill sizes="96vw" className="object-contain" />
           </div>
         )}
         {thumbs}

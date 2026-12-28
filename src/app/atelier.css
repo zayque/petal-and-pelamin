@@ -247,23 +247,3 @@ body:has(.studio[open]) {
     font-size: 12px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .atelier-art {
-    animation: unveil 1.2s ease-out both;
-  }
-  .atelier h1 {
-    animation: rise 0.7s ease-out both;
-  }
-  @keyframes unveil {
-    from {
-      opacity: 0.6;
-      transform: scale(1.04);
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-  }
-}

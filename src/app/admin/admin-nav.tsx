@@ -15,10 +15,20 @@ const ITEMS = [
 
 export function AdminNav({ badges }: { badges: Record<string, number> }) {
   const path = usePathname();
+  const selected = ITEMS.findIndex((item) =>
+    item.href === "/admin" ? path === "/admin" : path.startsWith(item.href),
+  );
   return (
     <nav className="-mx-1 flex gap-1 overflow-x-auto lg:mx-0 lg:flex-col" aria-label="Admin">
-      {ITEMS.map((item) => {
-        const active = item.href === "/admin" ? path === "/admin" : path.startsWith(item.href);
+      {selected >= 0 && (
+        <span
+          aria-hidden
+          className="admin-marker"
+          style={{ transform: `translateY(calc(${selected} * (100% + 4px)))` }}
+        />
+      )}
+      {ITEMS.map((item, index) => {
+        const active = selected === index;
         const badge = badges[item.href];
         return (
           <Link
