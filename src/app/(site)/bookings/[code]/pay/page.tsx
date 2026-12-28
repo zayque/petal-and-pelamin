@@ -1,3 +1,5 @@
+import {Landmark,CreditCard,Smartphone,QrCode} from "lucide-react";
+import {BookingSteps} from "@/components/booking-steps";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -10,11 +12,11 @@ import { eventDate, money, toNumber } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Payment" };
 
-const ICONS: Record<string, string> = {
-  "FPX Online Banking": "🏦",
-  "Credit / Debit Card": "💳",
-  "Touch 'n Go eWallet": "📱",
-  "DuitNow QR": "🔳",
+const ICONS: Record<string, React.ReactNode> = {
+  "FPX Online Banking": <Landmark size={21}/>,
+  "Credit / Debit Card": <CreditCard size={21}/>,
+  "Touch 'n Go eWallet": <Smartphone size={21}/>,
+  "DuitNow QR": <QrCode size={21}/>,
 };
 
 export default async function PayPage({
@@ -33,7 +35,7 @@ export default async function PayPage({
 
   return (
     <div className="container-pp max-w-3xl py-14">
-      <p className="eyebrow">Step 3 of 3</p>
+      <BookingSteps step={3}/>
       <h1 className="mt-2 text-5xl font-semibold">Secure your date</h1>
       <p className="mt-2 text-muted">
         Booking <span className="font-semibold text-ink">{booking.code}</span> · {booking.items.length} item(s) · first event on{" "}
@@ -41,7 +43,7 @@ export default async function PayPage({
       </p>
 
       <div className="card mt-8 overflow-hidden">
-        <div className="bg-linear-to-r from-blush-100 to-lilac-100 px-6 py-6 sm:px-8">
+        <div className="gilt-panel px-6 py-6 sm:px-8">
           <p className="text-sm text-muted">Deposit due today</p>
           <p className="font-display text-5xl font-semibold text-blush-700">{money(booking.deposit)}</p>
           <p className="text-xs text-muted">

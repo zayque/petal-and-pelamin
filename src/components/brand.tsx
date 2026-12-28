@@ -3,17 +3,9 @@ import Link from "next/link";
 export function PetalMark({ className = "size-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <g transform="translate(32 33)">
-        {[0, 72, 144, 216, 288].map((r, i) => (
-          <ellipse
-            key={r}
-            rx="7"
-            ry="13"
-            transform={`rotate(${r}) translate(0 -9)`}
-            className={i % 2 ? "fill-blush-300" : "fill-blush-400"}
-          />
-        ))}
-        <circle r="5" className="fill-blush-50" />
+      <g fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round">
+        <path d="M32 55Q7 53 4 24Q30 26 32 55Q34 26 60 24Q57 53 32 55Z"/>
+        <path d="M32 53Q12 28 32 5Q52 28 32 53ZM14 26L12 14L24 21M50 26L52 14L40 21"/>
       </g>
     </svg>
   );
@@ -22,8 +14,8 @@ export function PetalMark({ className = "size-9" }: { className?: string }) {
 export function Logo({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="group flex items-center gap-2.5" aria-label="Petal & Pelamin home">
-      <PetalMark className="size-9 transition-transform duration-500 group-hover:rotate-[72deg]" />
-      <span className="font-display text-2xl leading-none font-semibold text-blush-900">
+      <PetalMark className="size-10 text-blush-600" />
+      <span className="font-display text-2xl sm:text-3xl leading-none font-semibold text-blush-900">
         Petal <span className="font-script text-blush-500 text-[1.6rem] font-normal">&amp;</span> Pelamin
       </span>
     </Link>

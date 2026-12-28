@@ -1,3 +1,4 @@
+import { ArrowUpRight, CalendarDays, ClipboardCheck } from "lucide-react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/status-badge";
 import { CATEGORIES } from "@/lib/catalog";
@@ -10,7 +11,10 @@ export default async function AdminOverview() {
   in60.setUTCDate(in60.getUTCDate() + 60);
 
   const [revenueAgg, bookingCount, customerCount, unread, recent, upcoming, byCategory] = await Promise.all([
-    db.booking.aggregate({ _sum: { deposit: true }, where: { paidAt: { not: null }, status: { not: "CANCELLED" } } }),
+    db.booking.aggregate({
+      _sum: { deposit: true },
+      where: { paidAt: { not: null }, status: { not: "CANCELLED" } },
+    }),
     db.booking.count({ where: { status: { not: "CANCELLED" } } }),
     db.user.count({ where: { role: "CUSTOMER" } }),
     db.message.count({ where: { isRead: false } }),
@@ -32,25 +36,40 @@ export default async function AdminOverview() {
   const maxCat = Math.max(1, ...byCategory.map((c) => toNumber(c._sum.price ?? 0)));
 
   const stats = [
-    { label: "Deposits collected", value: money(revenueAgg._sum.deposit ?? 0), tone: "from-blush-100 to-blush-50" },
-    { label: "Active bookings", value: bookingCount.toLocaleString(), tone: "from-lilac-100 to-white" },
-    { label: "Customers", value: customerCount.toLocaleString(), tone: "from-mint-100 to-white" },
-    { label: "Unread messages", value: unread.toLocaleString(), tone: "from-peach-100 to-white" },
+    { label: "Deposits collected", value: money(revenueAgg._sum.deposit ?? 0), href: "/admin/bookings" },
+    { label: "Bookings excl. cancelled", value: bookingCount.toLocaleString(), href: "/admin/bookings" },
+    { label: "Customers", value: customerCount.toLocaleString(), href: "/admin/customers" },
+    { label: "Unread messages", value: unread.toLocaleString(), href: "/admin/messages" },
   ];
 
   return (
     <div className="space-y-8">
-      <header>
-        <p className="eyebrow">Dashboard</p>
-        <h1 className="mt-1 text-4xl font-semibold">Good day ✿</h1>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow">{eventDate(today)}</p>
+          <h1 className="mt-1 text-4xl font-semibold">Studio overview</h1>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link className="btn-ghost btn-sm" href="/admin/bookings?status=PAID">
+            <ClipboardCheck size={16} />
+            Review deposits
+          </Link>
+          <Link className="btn-primary btn-sm" href="/admin/calendar">
+            <CalendarDays size={16} />
+            Calendar
+          </Link>
+        </div>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="metrics grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className={`rounded-3xl border border-line bg-linear-to-br ${s.tone} p-6`}>
-            <p className="text-sm text-muted">{s.label}</p>
+          <Link key={s.label} href={s.href} className="group card p-5">
+            <p className="flex items-center justify-between gap-2 text-sm text-muted">
+              {s.label}
+              <ArrowUpRight size={16} className="shrink-0 transition group-hover:-translate-y-1" />
+            </p>
             <p className="mt-2 font-display text-4xl font-semibold text-blush-900">{s.value}</p>
-          </div>
+          </Link>
         ))}
       </div>
 
@@ -115,10 +134,17 @@ export default async function AdminOverview() {
                     <span className="text-[10px] font-semibold text-blush-600 uppercase">
                       {u.eventDate.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}
                     </span>
-                    <span className="font-display text-2xl leading-none font-semibold">{u.eventDate.getUTCDate()}</span>
+                    <span className="font-display text-2xl leading-none font-semibold">
+                      {u.eventDate.getUTCDate()}
+                    </span>
                   </div>
                   <div className="min-w-0 text-sm">
-                    <p className="truncate font-semibold">{u.name}</p>
+                    <Link
+                      href={`/bookings/${u.booking.code}`}
+                      className="block truncate font-semibold hover:underline"
+                    >
+                      {u.name}
+                    </Link>
                     <p className="truncate text-xs text-muted">
                       {u.booking.contactName} · {u.booking.code}
                     </p>
@@ -137,12 +163,15 @@ export default async function AdminOverview() {
             const row = byCategory.find((r) => r.category === c.key);
             const value = toNumber(row?._sum.price ?? 0);
             return (
-              <div key={c.key} className="grid grid-cols-[120px_1fr_auto] items-center gap-4 text-sm">
+              <div key={c.key} className="grid grid-cols-[90px_1fr_auto] items-center gap-2 text-sm">
                 <span className="font-medium">{c.short}</span>
                 <div className="h-3 overflow-hidden rounded-full bg-blush-50">
-                  <div className="h-full rounded-full bg-linear-to-r from-blush-300 to-blush-500" style={{ width: `${(value / maxCat) * 100}%` }} />
+                  <div
+                    className="h-full rounded-full bg-linear-to-r from-blush-300 to-blush-500"
+                    style={{ width: `${(value / maxCat) * 100}%` }}
+                  />
                 </div>
-                <span className="w-28 text-right tabular-nums">
+                <span className="text-right tabular-nums">
                   {money(value)} <span className="text-xs text-muted">({row?._count ?? 0})</span>
                 </span>
               </div>

@@ -1,3 +1,4 @@
+import {BookingSteps} from "@/components/booking-steps";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -19,7 +20,7 @@ export default async function CheckoutPage() {
 
   return (
     <div className="container-pp py-14">
-      <p className="eyebrow">Step 2 of 3</p>
+      <BookingSteps step={2}/>
       <h1 className="mt-2 text-5xl font-semibold">Your details</h1>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_380px]">

@@ -1,0 +1,630 @@
+/* The same gilded arch frames collection photography and the studio rail. */
+:root {
+  --night: #061f1c;
+  --foil: #eaca92;
+  --brass: #936b33;
+}
+.masthead,
+.colophon,
+.ops-rail,
+.directory {
+  background: var(--night);
+  color: var(--color-cream);
+}
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid #c7ad754d;
+}
+.mast-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 92%;
+  max-width: 1660px;
+  margin: auto;
+  height: 82px;
+}
+.mast-bar nav,
+.mast-text,
+.mast-icon,
+.mast-user {
+  display: flex;
+  align-items: center;
+}
+.mast-bar nav {
+  gap: clamp(12px, 1.8vw, 36px);
+}
+.mast-bar nav:last-child {
+  justify-content: flex-end;
+}
+.mast-text,
+.mast-user {
+  gap: 7px;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.masthead button,
+.directory button {
+  cursor: pointer;
+}
+.mast-bar nav a,
+.mast-bar nav button,
+.directory a {
+  transition: color 0.2s;
+}
+.mast-bar nav :is(a, button):hover,
+.masthead [aria-current],
+.directory a:hover {
+  color: var(--foil);
+}
+.mast-bar .mast-text[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 10px;
+  text-decoration-thickness: 1px;
+}
+.mast-icon {
+  justify-content: center;
+  width: 38px;
+  height: 42px;
+}
+.mast-user {
+  padding: 11px 18px;
+  border: 1px solid #eaca9290;
+  border-radius: 30px;
+}
+:is(.masthead, .colophon, .ops-rail) a[aria-label="Petal & Pelamin home"] {
+  white-space: nowrap;
+  gap: 7px;
+}
+:is(.masthead, .colophon, .ops-rail) a[aria-label="Petal & Pelamin home"] > span {
+  color: #fff6e5;
+  font-weight: 500;
+}
+:is(.masthead, .colophon, .ops-rail) a[aria-label="Petal & Pelamin home"] :is(svg, .font-script) {
+  color: var(--foil);
+}
+.directory {
+  position: fixed;
+  margin: 0;
+  width: min(470px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+}
+.directory::backdrop {
+  background: #031411ac;
+  backdrop-filter: blur(5px);
+}
+body:has(.directory[open]) {
+  overflow: hidden;
+}
+.directory > div {
+  padding: clamp(22px, 4vw, 44px);
+  min-height: 100%;
+  background: radial-gradient(ellipse at 0 0, #114637, transparent 66%);
+}
+.directory nav {
+  margin-top: 36px;
+}
+.directory nav > a,
+.directory-studio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 0;
+  border-bottom: 1px solid #fff2cc32;
+  font: 500 31px/1.3 var(--font-display);
+}
+.directory-studio span {
+  font-family: var(--font-sans);
+}
+.colophon {
+  border-top: 3px double #b49660;
+}
+.colophon .text-muted {
+  color: #ced9d3;
+}
+.colophon h3,
+.colophon a:hover {
+  color: var(--foil);
+}
+.colophon .border-t {
+  border-color: #eaca9240;
+}
+.collection-heading,
+.consult-banner,
+.gilt-panel {
+  background: var(--night);
+  color: #fff6e5;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.collection-heading {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 0 5%;
+  border-radius: 4px;
+}
+.collection-heading > div:first-child {
+  padding: 44px 0;
+}
+.collection-heading h1 {
+  font-size: clamp(44px, 4.3vw, 78px);
+  line-height: 1;
+  font-weight: 500;
+  color: inherit;
+  letter-spacing: -0.035em;
+  margin: 14px 0;
+}
+.collection-heading h1 + p {
+  font-size: 14px;
+  max-width: 490px;
+  line-height: 1.8;
+  color: #dde4de;
+}
+.collection-portrait {
+  position: relative;
+  align-self: end;
+  height: 86%;
+  border-radius: 48% 48% 0 0/85% 85% 0 0;
+  outline: 1px solid #d9b675;
+  outline-offset: 7px;
+}
+.collection-portrait img {
+  border-radius: inherit;
+}
+.collection-portrait:before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid #d9b67565;
+  border-radius: inherit;
+}
+.catalogue-tools,
+.catalogue-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.catalogue-tools {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-line);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.catalogue-tabs {
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 22px;
+}
+.catalogue-tabs a {
+  border: none;
+  background: none;
+  padding: 10px 0;
+  border-radius: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+.catalogue-tabs a:hover,
+.catalogue-tabs .chip-active {
+  color: var(--night);
+  box-shadow: inset 0 -2px var(--brass);
+}
+.catalogue-entry {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d5cdbd;
+}
+.catalogue-entry:hover {
+  border-color: var(--brass);
+}
+.package-suite {
+  border-top: 3px solid #b69460;
+}
+.package-suite h2 {
+  font-style: italic;
+}
+.package-suite ul {
+  border-top: 1px solid var(--color-line);
+  padding-top: 20px;
+}
+.planning-guide {
+  border-block: 1px solid #d2b884;
+  background: #f6f2e9;
+}
+.planning-guide .card {
+  background: none;
+  border: none;
+  border-top: 1px solid #d5c4a6;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px 0;
+}
+.consult-banner {
+  background:
+    linear-gradient(#041917cb, #041917d9),
+    url(/images/site/garden.png) center 56% / cover;
+}
+.consult-banner:before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #eed39f80;
+  pointer-events: none;
+}
+.booking-steps {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 32px;
+  width: min(100%, 530px);
+  padding: 0;
+}
+.booking-steps li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.booking-steps li:not(:last-child) {
+  flex: 1;
+}
+.booking-steps li:not(:last-child):after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #cbb894;
+}
+.booking-steps span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #cbb894;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+.booking-steps [aria-current] {
+  color: var(--night);
+}
+.booking-steps [aria-current] span {
+  background: var(--night);
+  color: var(--foil);
+  border-color: var(--night);
+}
+.booking-steps [data-complete="true"] span {
+  background: #f5ebd9;
+  color: var(--brass);
+}
+.gilt-panel p {
+  color: #f8f4e9;
+}
+.gilt-panel .font-display,
+.gilt-panel .font-script {
+  color: var(--foil);
+}
+.gilt-panel:before,
+.ops-rail:before {
+  position: absolute;
+  content: "";
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  border: 1px solid #eaca923d;
+  box-shadow:
+    0 0 0 9px var(--night),
+    0 0 0 10px #eaca9233,
+    0 0 0 20px var(--night),
+    0 0 0 21px #eaca9222;
+  right: -110px;
+  bottom: -188px;
+  pointer-events: none;
+  z-index: -1;
+}
+.auth-page form,
+.paper-form {
+  border-top: 2px solid #b59152;
+  padding-top: 28px;
+}
+.auth-page h1,
+.operations h1 {
+  letter-spacing: -0.035em;
+}
+.ops-rail {
+  isolation: isolate;
+  overflow: auto;
+}
+.ops-rail:before {
+  bottom: 120px;
+  right: auto;
+  left: -250px;
+}
+.ops-rail a[aria-label] > span {
+  font-size: 26px;
+}
+.operations {
+  background: #f5f5ef;
+}
+.operations main > div > header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #d7d8cc;
+}
+.operations .card {
+  min-width: 0;
+  box-shadow: 0 3px 10px #17312a06;
+}
+.operations .table-pp th {
+  background: #ecf0ec;
+  color: #445b53;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.operations .table-pp td {
+  font-variant-numeric: tabular-nums;
+}
+.operations .table-pp tbody tr:hover {
+  background: #f9f7ee;
+}
+.metrics a {
+  border-top: 3px solid #bb9c64;
+}
+.metrics a:first-child {
+  background: var(--night);
+}
+.metrics a:first-child p {
+  color: white;
+}
+.metrics a:first-child p + p {
+  color: var(--foil);
+}
+.metrics a:hover {
+  border-color: var(--brass);
+}
+.metrics a p + p {
+  font-size: clamp(28px, 2.4vw, 42px);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .mast-text {
+    display: none;
+  }
+  .mast-bar nav {
+    gap: 8px;
+  }
+  .mast-bar {
+    height: 70px;
+  }
+}
+@media (max-width: 767px) {
+  .collection-heading {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 0;
+  }
+  .collection-portrait {
+    height: 136px;
+    border-radius: 0;
+    width: 100%;
+    outline: 0;
+  }
+  .collection-portrait:before {
+    display: none;
+  }
+  .collection-heading > div:first-child {
+    padding: 24px;
+  }
+  .collection-heading h1 {
+    font-size: 38px;
+  }
+  .catalogue-tools {
+    gap: 12px;
+  }
+  .catalogue-tools > div {
+    width: 100%;
+  }
+  .mast-bar {
+    width: 96%;
+    height: 66px;
+  }
+  .mast-bar .mast-user span {
+    display: none;
+  }
+  .mast-bar .mast-user {
+    padding: 0;
+    height: 42px;
+    width: 34px;
+    justify-content: center;
+    border: none;
+  }
+  .mast-bar nav {
+    gap: 0;
+  }
+  .mast-bar a[aria-label="Petal & Pelamin home"] > span {
+    font-size: clamp(19px, 5.7vw, 25px);
+  }
+  .mast-bar a[aria-label="Petal & Pelamin home"] svg {
+    width: 30px;
+  }
+  .booking-steps,
+  .booking-steps li {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .booking-steps span {
+    width: 27px;
+    height: 27px;
+    font-size: 10px;
+  }
+  .ops-rail:before {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .mast-bar a[aria-label="Petal & Pelamin home"] svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory[open] {
+    animation: directory-open 0.3s ease-out;
+  }
+  @keyframes directory-open {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.date-search,
+.date-search label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.date-search label {
+  border: 1px solid #d5d8cb;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  min-height: 44px;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+.date-search input {
+  color: var(--night);
+  font-size: 13px;
+  width: 135px;
+  min-width: 0;
+}
+.date-search label:first-child input {
+  width: 160px;
+}
+.date-search button {
+  font-size: 13px;
+}
+.catalogue-tabs {
+  gap: 18px;
+}
+@media (max-width: 1180px) {
+  .date-search {
+    width: 100%;
+  }
+  .date-search label:first-child {
+    flex: 1;
+  }
+  .date-search label:first-child input {
+    width: 100%;
+  }
+}
+@media (max-width: 740px) {
+  .date-search {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .date-search label {
+    justify-content: space-between;
+  }
+  .catalogue-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalogue-tabs {
+    flex-wrap: wrap;
+    column-gap: 15px;
+    row-gap: 0;
+  }
+  .catalogue-tabs a {
+    font-size: 12px;
+  }
+  .collection-heading > div:first-child {
+    padding: 18px;
+  }
+  .collection-heading h1 {
+    font-size: 32px;
+    margin: 8px 0;
+  }
+  .collection-portrait {
+    height: 108px;
+  }
+  .collection-heading h1 + p {
+    line-height: 1.5;
+    font-size: 13px;
+  }
+  .ops-rail nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .ops-rail nav a {
+    justify-content: center;
+    padding: 9px 2px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .ops-rail nav a svg {
+    width: 14px;
+  }
+}
+@media (min-width: 1024px) {
+  .ops-rail {
+    max-height: 100dvh;
+  }
+}
+@media (max-height: 720px) and (min-width: 1024px) {
+  .ops-rail > div {
+    gap: 12px;
+  }
+}
+.service-portals a {
+  border-radius: 48% 48% 4px 4px/38% 38% 4px 4px;
+}
+.service-portals a:after {
+  position: absolute;
+  content: "";
+  inset: 7px;
+  border-radius: inherit;
+  border: 1px solid #f6dea84d;
+  transition: border-color 0.25s;
+}
+.service-portals a:hover:after {
+  border-color: #f6dea8;
+}
+@media (min-width: 768px) {
+  .service-portals a:nth-child(even) {
+    transform: translateY(24px);
+  }
+}
+@media (max-width: 980px) {
+  .service-portals svg {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .service-portals a:last-child {
+    border-radius: 4px;
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}

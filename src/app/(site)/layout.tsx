@@ -5,7 +5,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SiteHeader />
-      <main>{children}</main>
+      <main id="content" className="scroll-mt-24">{children}</main>
       <SiteFooter />
     </>
   );

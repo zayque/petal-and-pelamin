@@ -1,11 +1,12 @@
+import {Users,MapPin,Tag} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingWidget } from "@/components/booking-widget";
 import { ServiceCard } from "@/components/service-card";
-import { Img } from "@/components/ui";
+import { ServiceGallery } from "@/components/service-gallery";
 import { getSession } from "@/lib/auth";
-import { earliestBookableDate, unavailableDates } from "@/lib/availability";
+import { collectionDate, earliestBookableDate, unavailableDates } from "@/lib/availability";
 import { categoryMeta, DEPOSIT_RATE } from "@/lib/catalog";
 import { db } from "@/lib/db";
 import { asStringArray, money, toISODate, toNumber } from "@/lib/format";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return service ? { title: service.name, description: service.tagline } : {};
 }
 
-export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ServiceDetailPage({ params,searchParams }: { params: Promise<{ slug: string }>;searchParams:Promise<{date?:string}> }) {
   const { slug } = await params;
   const service = await load(slug);
   if (!service) notFound();
@@ -36,6 +37,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     }),
   ]);
 
+  const day=collectionDate((await searchParams).date);
+  const selected=day?toISODate(day):undefined;
   const cat = categoryMeta(service.category);
   const gallery = [service.imageUrl, ...asStringArray(service.gallery)];
   const features = asStringArray(service.features);
@@ -44,11 +47,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="container-pp py-10">
       <nav className="mb-6 flex items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
-        <Link href="/services" className="hover:text-blush-700">
+        <Link href={selected?`/services?date=${selected}`:"/services"} className="hover:text-blush-700">
           Services
         </Link>
         <span>/</span>
-        <Link href={`/services?c=${cat.slug}`} className="hover:text-blush-700">
+        <Link href={`/services?c=${cat.slug}${selected?"&date="+selected:""}`} className="hover:text-blush-700">
           {cat.label}
         </Link>
         <span>/</span>
@@ -58,37 +61,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
         {/* Left: media + details */}
         <div>
-          <div className={`relative overflow-hidden rounded-[2rem] bg-blush-50 ${tall ? "aspect-[4/5] max-h-[720px]" : "aspect-[16/11]"}`}>
-            <Img
-              src={service.imageUrl}
-              alt={service.name}
-              fill
-              priority
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className={tall ? "object-contain p-4" : "object-cover"}
-            />
-          </div>
-          {gallery.length > 1 && (
-            <div className="mt-4 grid grid-cols-4 gap-3">
-              {gallery.slice(1).map((src) => (
-                <div key={src} className="relative aspect-square overflow-hidden rounded-2xl bg-blush-50">
-                  <Img src={src} alt="" fill sizes="15vw" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          )}
-
+          <ServiceGallery key={slug} photos={gallery} name={service.name} tall={tall}/>
           <div className="mt-10">
             <p className="eyebrow">{cat.label}</p>
             <h1 className="mt-2 text-5xl font-semibold">{service.name}</h1>
             <p className="mt-3 text-lg text-muted">{service.tagline}</p>
 
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
-              {service.capacity && <Pill icon="👥">Up to {service.capacity.toLocaleString()} guests</Pill>}
-              {service.location && <Pill icon="📍">{service.location}</Pill>}
-              <Pill icon="🌸">{service.priceUnit}</Pill>
+              {service.capacity && <Pill icon={<Users size={16}/>}>Up to {service.capacity.toLocaleString()} guests</Pill>}
+              {service.location && <Pill icon={<MapPin size={16}/>}>{service.location}</Pill>}
+              <Pill icon={<Tag size={16}/>}>{service.priceUnit}</Pill>
             </div>
 
+            <a href="#dates" className="btn-primary mt-6 lg:hidden">Check dates · {money(service.price)} ↓</a>
             <p className="mt-8 leading-relaxed text-ink/85">{service.description}</p>
 
             {features.length > 0 && (
@@ -108,8 +93,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
 
         {/* Right: sticky booking card */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-6">
+        <aside id="dates" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
+          <div className="paper-form card p-5 sm:p-6">
             <div className="flex items-end justify-between">
               <div>
                 <p className="text-xs text-muted">Price</p>
@@ -123,7 +108,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             </div>
             <hr className="my-5 border-line" />
             <h2 className="mb-3 font-sans text-sm font-semibold text-ink">Choose your event date</h2>
+            {selected&&unavailable.includes(selected)&&<p role="alert" className="mb-3 text-sm text-peach-800">That date is unavailable. Please select another.</p>}
             <BookingWidget
+              key={selected ?? "open"}
+              initialDate={selected&&!unavailable.includes(selected)?selected:undefined}
               serviceId={service.id}
               slug={service.slug}
               unavailable={unavailable}
@@ -149,7 +137,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   );
 }
 
-function Pill({ icon, children }: { icon: string; children: React.ReactNode }) {
+function Pill({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium text-blush-800 ring-1 ring-blush-200">
       <span aria-hidden>{icon}</span>

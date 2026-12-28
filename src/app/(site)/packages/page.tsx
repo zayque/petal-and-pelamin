@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FloatingPetals, SectionHeading } from "@/components/brand";
+import {CollectionHeading} from "@/components/collection-heading";
+import {Check} from "lucide-react";
 import { db } from "@/lib/db";
 import { asStringArray, money, toNumber } from "@/lib/format";
 
@@ -26,22 +27,9 @@ export default async function PackagesPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <FloatingPetals />
-        <div className="container-pp py-16">
-          <SectionHeading
-            eyebrow="All-in-one"
-            title={
-              <>
-                Packages that bloom <span className="font-script font-normal text-blush-500">with you</span>
-              </>
-            }
-            intro="Hall, catering and styling bundled together, so you pay less and stress less. Every package includes a dedicated planner."
-          />
-        </div>
-      </section>
-
-      <div className="container-pp">
+      <div className="container-pp py-8">
+        <CollectionHeading number="Wedding packages" title="The complete kenduri" intro="Compare hall hire, catering and styling for your guest list. Every package includes a dedicated planner." image="/images/site/couple.jpg"/>
+        {packages.length>0 && <div className="my-8 text-right"><a className="btn-ghost" href="#compare">Compare inclusions ↓</a></div>}
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {packages.map((p) => {
             const features = asStringArray(p.features);
@@ -49,24 +37,24 @@ export default async function PackagesPage() {
             return (
               <article
                 key={p.id}
-                className={`card relative flex flex-col p-7 ${p.isFeatured ? "ring-2 ring-blush-400 xl:-translate-y-3" : ""}`}
+                className={`package-suite card relative flex flex-col p-6 ${p.isFeatured ? "ring-2 ring-[#b28a48]" : ""}`}
               >
                 {p.isFeatured && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blush-500 px-4 py-1 text-xs font-bold text-white shadow-soft">
-                    Most loved
+                    Featured
                   </span>
                 )}
                 <h2 className="text-3xl font-semibold">{p.name.split("·")[1]?.trim() ?? p.name}</h2>
                 <p className="text-xs font-semibold tracking-wider text-blush-600 uppercase">{p.name.split("·")[0]}</p>
-                <p className="mt-3 text-sm text-muted">{p.tagline}</p>
-                <p className="mt-6 font-display text-5xl font-semibold text-blush-700">{money(p.price)}</p>
+                <p className="mt-3 text-sm text-muted md:min-h-16">{p.tagline}</p>
+                <p className="mt-6 font-display text-4xl font-semibold text-blush-700">{money(p.price)}</p>
                 <p className="text-xs text-muted">
                   {p.capacity?.toLocaleString()} pax{perPax && <> · ≈ {money(perPax, true)} per guest</>}
                 </p>
                 <ul className="mt-6 flex-1 space-y-2.5 text-sm">
                   {features.slice(0, 8).map((f) => (
                     <li key={f} className="flex gap-2">
-                      <span className="text-blush-500">✿</span>
+                      <Check className="mt-1 shrink-0 text-blush-500" size={15}/>
                       <span>{f}</span>
                     </li>
                   ))}
@@ -81,8 +69,8 @@ export default async function PackagesPage() {
         </div>
 
         {packages.length > 0 && (
-          <section className="mt-20">
-            <h2 className="text-center text-4xl font-semibold">Side by side</h2>
+          <section id="compare" className="mt-20 scroll-mt-28">
+            <h2 className="text-center text-4xl font-semibold">Package inclusions</h2>
             <div className="card mt-8 overflow-x-auto">
               <table className="table-pp min-w-[640px]">
                 <thead>

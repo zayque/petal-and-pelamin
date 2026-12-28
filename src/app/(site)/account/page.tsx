@@ -26,22 +26,22 @@ export default async function AccountPage() {
     <div className="container-pp py-14">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">My account</p>
-          <h1 className="mt-2 text-5xl font-semibold">Hello, {session.name.split(" ")[0]} ✿</h1>
+          <p className="eyebrow">Wedding planner</p>
+          <h1 className="mt-2 text-5xl font-semibold">Hello, {session.name.split(" ")[0]}</h1>
         </div>
         <Link href="/services" className="btn-primary">
-          Book another service
+          Browse services
         </Link>
       </div>
 
       {upcoming && daysTo !== null && (
-        <div className="mt-8 grid items-center gap-6 rounded-[2rem] bg-linear-to-r from-blush-200 via-blush-100 to-lilac-100 p-8 sm:grid-cols-[auto_1fr]">
+        <div className="mt-8 grid items-center gap-6 gilt-panel rounded-xl p-8 sm:grid-cols-[auto_1fr]">
           <div className="text-center">
             <p className="font-display text-7xl leading-none font-semibold text-blush-700">{daysTo}</p>
             <p className="text-xs font-semibold tracking-widest text-blush-800 uppercase">days to go</p>
           </div>
           <div>
-            <p className="font-script text-4xl text-blush-600">Counting down…</p>
+            <p className="font-display text-4xl text-blush-600">Your next event</p>
             <p className="text-ink/80">
               {upcoming.name} on <strong>{eventDate(upcoming.eventDate)}</strong>
             </p>

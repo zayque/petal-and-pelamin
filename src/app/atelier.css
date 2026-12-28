@@ -1,0 +1,269 @@
+.atelier {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff8e8;
+  background: #051816;
+}
+.atelier-art {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 68% 47%;
+}
+.atelier:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #031412 0%, #031412eb 22%, #031412b5 36%, transparent 59%),
+    linear-gradient(0deg, #021211aa, transparent 21%);
+}
+.atelier-inner {
+  width: 89%;
+  max-width: 1640px;
+  margin: auto;
+  min-height: clamp(590px, 51vw, 960px);
+  display: flex;
+  flex-direction: column;
+  padding: 5vw 0 2.3vw;
+}
+.atelier-copy {
+  margin: auto 0;
+}
+.atelier-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+  font-weight: 600;
+  color: #ecc995;
+}
+.atelier h1 {
+  font-size: clamp(88px, 8.5vw, 172px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.79;
+  color: #fff8e8;
+  margin: 2.2rem 0;
+}
+.atelier h1 em {
+  display: block;
+  margin-left: 0.36em;
+  color: #f3ce94;
+}
+.atelier-gallery,
+.atelier-gallery button,
+.studio-camera button,
+.studio-close,
+.studio-panel,
+.studio-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.atelier-gallery {
+  gap: 16px;
+  align-self: flex-start;
+  margin-top: 30px;
+}
+.atelier-gallery button,
+.studio button {
+  cursor: pointer;
+}
+.atelier-gallery > button,
+.studio-camera button,
+.studio-close {
+  border: 1px solid #fff5d752;
+  border-radius: 100%;
+  width: 42px;
+  height: 42px;
+  transition: background 0.25s;
+}
+.atelier-gallery > button:hover,
+.studio button:hover {
+  background: #fff2cc25;
+}
+.atelier-gallery span button {
+  width: 32px;
+  height: 38px;
+}
+.atelier-gallery span button:after {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: #ffffff60;
+}
+.atelier-gallery span button[aria-pressed="true"]:after {
+  background: #f3ce94;
+  height: 3px;
+}
+.studio[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: white;
+  background: #061817 url(/images/site/bulan.webp) 70% center/cover;
+}
+body:has(.studio[open]) {
+  overflow: hidden;
+}
+.studio canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.studio canvas:active {
+  cursor: grabbing;
+}
+.studio-heading {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 4vw 56px;
+  background: linear-gradient(#031311f0, transparent);
+}
+.studio-heading p {
+  margin-bottom: 7px;
+}
+.studio-close,
+.studio-camera {
+  position: absolute;
+  right: 3vw;
+  top: 28px;
+  z-index: 2;
+}
+.studio-camera {
+  top: 45%;
+  display: grid;
+  gap: 8px;
+}
+.studio-camera button,
+.studio-close,
+.studio-panel button {
+  background: #041714a8;
+  backdrop-filter: blur(12px);
+}
+.studio-panel {
+  position: absolute;
+  inset: auto 0 0;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 50px 4vw max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #021311ee 78%);
+}
+.studio-panel button {
+  border-radius: 32px;
+  padding: 11px 16px;
+  border: 1px solid #ffffff45;
+  font-size: 13px;
+  gap: 8px;
+}
+.studio-panel button[aria-pressed="true"] {
+  border-color: #f3ce94;
+  color: #f3ce94;
+}
+.studio-panel button span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+@media (max-width: 850px) {
+  .atelier-inner {
+    min-height: unset;
+    padding: 0 0 24px;
+  }
+  .atelier-art {
+    height: 65vw !important;
+    object-position: 97% center;
+  }
+  .atelier:after {
+    background: linear-gradient(transparent 38vw, #051816 65vw);
+  }
+  .atelier-copy {
+    margin-top: 54vw;
+  }
+  .atelier h1 {
+    font-size: 15vw;
+    margin: 24px 0;
+    line-height: 0.85;
+  }
+  .atelier-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .atelier-gallery {
+    margin-top: 20px;
+  }
+  .atelier-copy .btn {
+    font-size: 13px;
+    padding: 13px 16px;
+  }
+  .atelier-copy a {
+    font-size: 13px;
+  }
+  .atelier-copy > div {
+    gap: 12px;
+  }
+  .studio-panel {
+    flex-direction: column;
+  }
+  .studio-camera {
+    top: auto;
+    bottom: 155px;
+    display: flex;
+  }
+  .studio-panel button {
+    padding: 10px 12px;
+  }
+}
+@media (max-height: 540px) {
+  .studio-heading {
+    padding: 10px 16px;
+  }
+  .studio-heading h2 {
+    font-size: 26px;
+  }
+  .studio-camera {
+    top: 24%;
+    bottom: auto;
+    display: grid;
+  }
+  .studio-panel {
+    flex-direction: row;
+    padding: 8px;
+    flex-wrap: wrap;
+  }
+  .studio-panel button,
+  .studio-panel .btn {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atelier-art {
+    animation: unveil 1.2s ease-out both;
+  }
+  .atelier h1 {
+    animation: rise 0.7s ease-out both;
+  }
+  @keyframes unveil {
+    from {
+      opacity: 0.6;
+      transform: scale(1.04);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

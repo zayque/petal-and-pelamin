@@ -8,13 +8,12 @@ export default function ContactPage() {
     <div className="container-pp py-16">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="eyebrow">Say hello</p>
+          <p className="eyebrow">Shah Alam · Selangor</p>
           <h1 className="mt-3 text-5xl font-semibold sm:text-6xl">
-            Let’s plan something <span className="font-script font-normal text-blush-500">lovely</span>
+            Meet your <em>planner</em>
           </h1>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
-            Tell us a little about your day: the date, guest count and the vibe you’re dreaming of. A planner will reply within one working
-            day.
+            Share your date, guest count and what you have in mind. A planner will reply within one working day.
           </p>
           <dl className="mt-10 space-y-5">
             {[
@@ -32,7 +31,7 @@ export default function ContactPage() {
             ))}
           </dl>
         </div>
-        <div className="card p-6 sm:p-10">
+        <div className="paper-form card p-6 sm:p-10">
           <ContactForm />
         </div>
       </div>

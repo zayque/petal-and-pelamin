@@ -17,22 +17,26 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ]);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className="no-print border-b border-line bg-white/70 backdrop-blur lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-b-0">
-        <div className="flex h-full flex-col gap-6 p-5">
+    <div className="operations min-h-dvh lg:grid lg:grid-cols-[278px_minmax(0,1fr)]">
+      <aside className="no-print ops-rail lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-b-0">
+        <div className="flex h-full flex-col gap-4 p-4 lg:gap-7 lg:p-6">
           <div className="flex items-center justify-between">
             <Logo href="/admin" />
+            <Link href="/" className="text-xs text-white lg:hidden">
+              View site ↗
+            </Link>
           </div>
+          <p className="atelier-label hidden lg:block">Studio operations</p>
           <AdminNav badges={{ "/admin/messages": unread, "/admin/bookings": pending }} />
-          <div className="mt-auto hidden rounded-2xl bg-blush-50 p-4 text-sm lg:block">
+          <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/20 pt-3 text-sm text-white lg:block lg:pt-5">
             <p className="font-semibold">{session.name}</p>
-            <p className="text-xs text-muted">Administrator</p>
-            <div className="mt-3 flex gap-3 text-xs">
-              <Link href="/" className="text-blush-700 hover:underline">
+            <p className="text-xs text-white/70">Administrator</p>
+            <div className="flex gap-3 text-xs lg:mt-3">
+              <Link href="/" className="hidden text-[#f2dab0] hover:underline lg:block">
                 View site
               </Link>
               <form action={logout}>
-                <button className="cursor-pointer text-muted hover:text-red-600">Sign out</button>
+                <button className="cursor-pointer text-white hover:underline">Sign out</button>
               </form>
             </div>
           </div>

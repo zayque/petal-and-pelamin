@@ -43,7 +43,7 @@ export function ContactForm() {
         {state.errors?.body && <p className="field-error">{state.errors.body}</p>}
       </div>
       <SubmitButton pendingText="Sending…" className="btn-primary w-full sm:w-auto">
-        Send message ✿
+        Send message
       </SubmitButton>
     </form>
   );

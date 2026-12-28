@@ -1,15 +1,16 @@
 "use client";
 
+import { LayoutDashboard, BookOpen, Flower2, CalendarDays, Mail, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const ITEMS = [
-  { href: "/admin", label: "Overview", icon: "✿" },
-  { href: "/admin/bookings", label: "Bookings", icon: "📒" },
-  { href: "/admin/services", label: "Services", icon: "💐" },
-  { href: "/admin/calendar", label: "Calendar", icon: "📅" },
-  { href: "/admin/messages", label: "Messages", icon: "💌" },
-  { href: "/admin/customers", label: "Customers", icon: "👰" },
+  { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/bookings", label: "Bookings", icon: BookOpen },
+  { href: "/admin/services", label: "Services", icon: Flower2 },
+  { href: "/admin/calendar", label: "Calendar", icon: CalendarDays },
+  { href: "/admin/messages", label: "Messages", icon: Mail },
+  { href: "/admin/customers", label: "Customers", icon: Users },
 ];
 
 export function AdminNav({ badges }: { badges: Record<string, number> }) {
@@ -24,14 +25,16 @@ export function AdminNav({ badges }: { badges: Record<string, number> }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex shrink-0 items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
-              active ? "bg-blush-500 text-white shadow-soft" : "text-ink/80 hover:bg-blush-100"
+            className={`flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
+              active ? "bg-[#f2dab0] text-blush-900" : "text-white/85 hover:bg-white/10"
             }`}
           >
-            <span aria-hidden>{item.icon}</span>
+            <item.icon size={18} strokeWidth={1.55} aria-hidden />
             {item.label}
             {badge > 0 && (
-              <span className={`ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold ${active ? "bg-white/25" : "bg-blush-100 text-blush-700"}`}>
+              <span
+                className={`ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold ${active ? "bg-white/60" : "bg-blush-100 text-blush-700"}`}
+              >
                 {badge}
               </span>
             )}

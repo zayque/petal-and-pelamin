@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "./db";
-import { toISODate, todayUTC } from "./format";
+import { parseISODate, toISODate, todayUTC } from "./format";
 
 /** Minimum lead time (days) between booking and the event. */
 export const MIN_LEAD_DAYS = 14;
@@ -11,26 +11,27 @@ export function earliestBookableDate() {
   return d;
 }
 
-/**
- * ISO dates (YYYY-MM-DD) a service can't be booked on in the next ~18 months:
- * dates held by an active booking plus admin-blocked dates (service-specific or global).
- */
+export function collectionDate(value: unknown) {
+  const date = parseISODate(value);
+  return date && toISODate(date) === value && date >= earliestBookableDate() ? date : null;
+}
+
+// The calendar allows navigation beyond 18 months, so include all future holds.
 export async function unavailableDates(serviceId: number): Promise<string[]> {
   const from = todayUTC();
-  const to = new Date(from);
-  to.setUTCMonth(to.getUTCMonth() + 18);
+
 
   const [booked, blocked] = await Promise.all([
     db.bookingItem.findMany({
       where: {
         serviceId,
-        eventDate: { gte: from, lte: to },
+        eventDate: { gte: from },
         booking: { status: { not: "CANCELLED" } },
       },
       select: { eventDate: true },
     }),
     db.blockedDate.findMany({
-      where: { date: { gte: from, lte: to }, OR: [{ serviceId }, { serviceId: null }] },
+      where: { date: { gte: from }, OR: [{ serviceId }, { serviceId: null }] },
       select: { date: true },
     }),
   ]);

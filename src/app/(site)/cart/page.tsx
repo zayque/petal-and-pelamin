@@ -1,3 +1,5 @@
+import {CalendarDays} from "lucide-react";
+import {BookingSteps} from "@/components/booking-steps";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { removeFromCart } from "@/app/actions/booking";
@@ -20,12 +22,12 @@ export default async function CartPage() {
 
   return (
     <div className="container-pp py-14">
-      <p className="eyebrow">Step 1 of 3</p>
+      <BookingSteps step={1}/>
       <h1 className="mt-2 text-5xl font-semibold">Your wedding wishlist</h1>
 
       {items.length === 0 ? (
-        <div className="card mt-10 p-16 text-center">
-          <p className="font-script text-5xl text-blush-500">Nothing here yet</p>
+        <div className="card mt-10 p-8 sm:p-16 text-center">
+          <p className="font-display text-4xl text-blush-700">Your wishlist is empty</p>
           <p className="mt-3 text-muted">Find a venue or pelamin you love, pick a date and it’ll appear here.</p>
           <Link href="/services" className="btn-primary mt-8">
             Browse services
@@ -45,7 +47,7 @@ export default async function CartPage() {
                     {item.service.name}
                   </Link>
                   <p className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-lilac-100 px-3 py-1 text-xs font-medium text-lilac-800">
-                    📅 {eventDate(item.eventDate)}
+                    <CalendarDays size={14}/> {eventDate(item.eventDate)}
                   </p>
                   <div className="mt-auto flex items-end justify-between pt-3">
                     <p className="text-lg font-bold text-blush-700">{money(item.service.price)}</p>

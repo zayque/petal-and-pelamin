@@ -1,3 +1,5 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { STATUS_META } from "@/lib/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { unblockDate } from "@/app/actions/admin";
@@ -12,7 +14,8 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export default async function AdminCalendar({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const { m } = await searchParams;
   const today = todayUTC();
-  const [yy, mm] = m && /^\d{4}-\d{2}$/.test(m) ? m.split("-").map(Number) : [today.getUTCFullYear(), today.getUTCMonth() + 1];
+  const [yy, mm] =
+    m && /^\d{4}-\d{2}$/.test(m) ? m.split("-").map(Number) : [today.getUTCFullYear(), today.getUTCMonth() + 1];
   const start = new Date(Date.UTC(yy, mm - 1, 1));
   const end = new Date(Date.UTC(yy, mm, 0));
   const prev = new Date(Date.UTC(yy, mm - 2, 1)).toISOString().slice(0, 7);
@@ -23,8 +26,15 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
       where: { eventDate: { gte: start, lte: end }, booking: { status: { not: "CANCELLED" } } },
       include: { booking: { select: { code: true, status: true } } },
     }),
-    db.blockedDate.findMany({ where: { date: { gte: start, lte: end } }, include: { service: { select: { name: true } } } }),
-    db.service.findMany({ where: { isActive: true }, select: { id: true, name: true, category: true }, orderBy: { name: "asc" } }),
+    db.blockedDate.findMany({
+      where: { date: { gte: start, lte: end } },
+      include: { service: { select: { name: true } } },
+    }),
+    db.service.findMany({
+      where: { isActive: true },
+      select: { id: true, name: true, category: true },
+      orderBy: { name: "asc" },
+    }),
     db.blockedDate.findMany({
       where: { date: { gte: today } },
       include: { service: { select: { name: true } } },
@@ -34,7 +44,10 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
   ]);
 
   const offset = (start.getUTCDay() + 6) % 7;
-  const cells: (number | null)[] = [...Array(offset).fill(null), ...Array.from({ length: end.getUTCDate() }, (_, i) => i + 1)];
+  const cells: (number | null)[] = [
+    ...Array(offset).fill(null),
+    ...Array.from({ length: end.getUTCDate() }, (_, i) => i + 1),
+  ];
   const label = start.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
@@ -47,12 +60,12 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <section className="card p-4 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <Link href={`/admin/calendar?m=${prev}`} className="btn-ghost btn-sm">
-              ‹ Prev
+            <Link href={`/admin/calendar?m=${prev}`} aria-label="Previous month" className="btn-ghost btn-sm">
+              <ChevronLeft size={16} />
             </Link>
-            <h2 className="text-3xl font-semibold">{label}</h2>
-            <Link href={`/admin/calendar?m=${next}`} className="btn-ghost btn-sm">
-              Next ›
+            <h2 className="text-xl sm:text-3xl font-semibold">{label}</h2>
+            <Link href={`/admin/calendar?m=${next}`} aria-label="Next month" className="btn-ghost btn-sm">
+              <ChevronRight size={16} />
             </Link>
           </div>
           <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-muted">
@@ -69,28 +82,43 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
               return (
                 <div
                   key={d}
-                  className={`min-h-24 rounded-xl border p-1.5 text-left text-[11px] ${
+                  className={`min-h-12 sm:min-h-24 rounded-lg border p-1.5 text-left text-[11px] ${
                     isToday ? "border-blush-400 bg-blush-50" : "border-line bg-white"
                   }`}
                 >
                   <p className={`mb-1 font-semibold ${isToday ? "text-blush-700" : "text-ink/70"}`}>{d}</p>
-                  <div className="space-y-1">
-                    {dayItems.slice(0, 3).map((x) => (
+                  <div className="flex flex-wrap gap-0.5 sm:hidden">
+                    {dayItems.some((x) => x.booking.status !== "PENDING_PAYMENT") && (
+                      <span className="size-1.5 rounded-full bg-blush-500" />
+                    )}
+                    {dayItems.some((x) => x.booking.status === "PENDING_PAYMENT") && (
+                      <span className="size-1.5 rounded-full bg-orange-500" />
+                    )}
+                    {dayBlocks.length > 0 && <span className="size-1.5 rounded-full bg-stone-500" />}
+                  </div>
+                  <div className="hidden space-y-1 sm:block">
+                    {dayItems.map((x) => (
                       <Link
                         key={x.id}
                         href={`/bookings/${x.booking.code}`}
                         className={`block truncate rounded-md px-1.5 py-0.5 ${
-                          x.booking.status === "PENDING_PAYMENT" ? "bg-peach-100 text-peach-800" : "bg-blush-100 text-blush-800"
+                          x.booking.status === "PENDING_PAYMENT"
+                            ? "bg-peach-100 text-peach-800"
+                            : "bg-blush-100 text-blush-800"
                         }`}
                         title={`${x.name} · ${x.booking.code}`}
                       >
                         {x.name}
                       </Link>
                     ))}
-                    {dayItems.length > 3 && <p className="text-muted">+{dayItems.length - 3} more</p>}
+
                     {dayBlocks.map((b) => (
-                      <p key={b.id} className="truncate rounded-md bg-stone-100 px-1.5 py-0.5 text-stone-600" title={b.reason ?? ""}>
-                        ⛔ {b.service?.name ?? "All services"}
+                      <p
+                        key={b.id}
+                        className="truncate rounded-md bg-stone-100 px-1.5 py-0.5 text-stone-600"
+                        title={b.reason ?? ""}
+                      >
+                        Blocked · {b.service?.name ?? "All services"}
                       </p>
                     ))}
                   </div>
@@ -108,6 +136,32 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
             <span className="flex items-center gap-1.5">
               <span className="size-3 rounded bg-stone-100" /> Blocked
             </span>
+          </div>
+          <div className="mt-5 divide-y divide-line text-sm sm:hidden">
+            {cells.map(
+              (d) =>
+                d && (
+                  <div key={d} className="empty:hidden">
+                    {items
+                      .filter((x) => x.eventDate.getUTCDate() === d)
+                      .map((x) => (
+                        <Link className="block py-3" key={x.id} href={`/bookings/${x.booking.code}`}>
+                          {d} · {x.name}{" "}
+                          <span className="block text-xs text-muted">
+                            {x.booking.code} · {STATUS_META[x.booking.status].label}
+                          </span>
+                        </Link>
+                      ))}
+                    {blocked
+                      .filter((x) => x.date.getUTCDate() === d)
+                      .map((x) => (
+                        <p className="py-3" key={x.id}>
+                          {d} · Blocked · {x.service?.name ?? "All services"}
+                        </p>
+                      ))}
+                  </div>
+                ),
+            )}
           </div>
         </section>
 

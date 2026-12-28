@@ -1,3 +1,4 @@
+import {ReceiptText, CalendarDays, Headphones,Flower2} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,10 +7,10 @@ import { SectionHeading } from "@/components/brand";
 export const metadata: Metadata = { title: "Our Story" };
 
 const VALUES = [
-  { icon: "🌸", title: "Honest pricing", body: "What you see is what you pay. No hidden service charges on the day." },
-  { icon: "📅", title: "Live availability", body: "Our calendars update in real time, so a date you see open really is open." },
-  { icon: "🤍", title: "Planner on call", body: "Every booking comes with a dedicated planner from deposit to doa selamat." },
-  { icon: "✨", title: "Curated vendors", body: "We visit every hall and inspect every pelamin and gown ourselves." },
+  { icon: <ReceiptText size={23}/>, title: "Honest pricing", body: "What you see is what you pay. No hidden service charges on the day." },
+  { icon: <CalendarDays size={23}/>, title: "Live availability", body: "Our calendars update in real time, so a date you see open really is open." },
+  { icon: <Headphones size={23}/>, title: "Planner on call", body: "Every booking comes with a dedicated planner from deposit to doa selamat." },
+  { icon: <Flower2 size={23}/>, title: "Curated vendors", body: "We visit every hall and inspect every pelamin and gown ourselves." },
 ];
 
 export default function AboutPage() {
@@ -37,15 +38,15 @@ export default function AboutPage() {
           </Link>
         </div>
         <div className="relative">
-          <div className="absolute -inset-4 -z-10 rotate-3 rounded-[2.5rem] bg-linear-to-br from-blush-200 to-lilac-200" />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-soft">
+          <div className="absolute -inset-2 sm:-inset-4 -z-10 rotate-3 rounded-t-full border border-[#ad8954]" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-t-full border-8 border-white shadow-soft">
             <Image src="/images/site/couple.jpg" alt="A bride and groom holding a bouquet" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </div>
 
       <section className="mt-28">
-        <SectionHeading eyebrow="What we promise" title="Planning that feels like a gift" />
+        <SectionHeading eyebrow="What we promise" title="What you can expect" />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v) => (
             <div key={v.title} className="card p-7">

@@ -13,12 +13,14 @@ function iso(y: number, m: number, d: number) {
 }
 
 export function BookingWidget({
+  initialDate,
   serviceId,
   slug,
   unavailable,
   earliest,
   isLoggedIn,
 }: {
+  initialDate?:string;
   serviceId: number;
   slug: string;
   unavailable: string[];
@@ -28,9 +30,9 @@ export function BookingWidget({
 }) {
   const [state, action] = useActionState<FormState, FormData>(addToCart, {});
   const taken = useMemo(() => new Set(unavailable), [unavailable]);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(initialDate??null);
   const [view, setView] = useState(() => {
-    const [y, m] = earliest.split("-").map(Number);
+    const [y, m] = (initialDate??earliest).split("-").map(Number);
     return { y, m: m - 1 };
   });
 
@@ -62,7 +64,7 @@ export function BookingWidget({
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="eventDate" value={selected ?? ""} />
 
-      <div className="rounded-3xl border border-line bg-white p-4">
+      <div className="rounded-xl border border-line bg-white p-3">
         <div className="mb-3 flex items-center justify-between">
           <button
             type="button"
@@ -129,18 +131,19 @@ export function BookingWidget({
           <span className="flex items-center gap-1.5">
             <span className="size-3 rounded bg-blush-50 ring-1 ring-blush-200" /> Booked
           </span>
-          <span>Bookings open 14 days ahead</span>
+          <span>Book at least 14 days ahead</span>
         </div>
       </div>
 
+      <p className="text-xs leading-relaxed text-muted">Adding a date to your wishlist doesn’t hold it. We’ll check availability again at checkout.</p>
       <FormAlert state={state} />
 
       {isLoggedIn ? (
         <>
           <SubmitButton pendingText="Checking date…" className={`${state.ok ? "btn-ghost" : "btn-primary"} w-full`}>
             {selected
-              ? `Reserve ${new Date(`${selected}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`
-              : "Pick a date to reserve"}
+              ? `Add to wishlist · ${new Date(`${selected}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`
+              : "Pick a date to add"}
           </SubmitButton>
           {state.ok && (
             <Link href="/cart" className="btn-primary w-full">
@@ -149,8 +152,8 @@ export function BookingWidget({
           )}
         </>
       ) : (
-        <Link href={`/login?next=/services/${slug}`} className="btn-primary w-full">
-          Sign in to reserve
+        <Link href={{pathname:"/login",query:{next:`/services/${slug}${selected?"?date="+selected:""}`}}} className="btn-primary w-full">
+          Sign in to save your date
         </Link>
       )}
     </form>

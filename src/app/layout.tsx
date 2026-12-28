@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import "./atelier.css";
+import "./identity.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffd6e2" };
+export const viewport: Viewport = { themeColor: "#061f1c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

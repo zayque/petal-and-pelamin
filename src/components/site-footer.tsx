@@ -4,12 +4,12 @@ import { Logo } from "./brand";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print mt-24 border-t border-line bg-linear-to-b from-blush-50 to-blush-100/70">
+    <footer className="colophon no-print mt-20">
       <div className="container-pp grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            Halls, pelamin, bridal attire and photobooths, all bookable in one place. Malaysian weddings, planned with love.
+            Wedding venues, pelamin, bridal attire and photobooths in Malaysia.
           </p>
         </div>
         <FooterCol title="Services">
@@ -32,7 +32,7 @@ export function SiteFooter() {
         </FooterCol>
       </div>
       <div className="border-t border-line/80 py-5 text-center text-xs text-muted">
-        © {new Date().getFullYear()} Petal &amp; Pelamin. Made with ♡ in Malaysia.
+        © {new Date().getFullYear()} Petal &amp; Pelamin. Shah Alam, Malaysia.
       </div>
     </footer>
   );
